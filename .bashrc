@@ -246,6 +246,9 @@ fvim() {
 
 n() { nvim .; }
 
+# o [path]: oil file picker (.config/nvim_oil). Files open in their default app.
+o() { NVIM_APPNAME=nvim_oil nvim "$@"; }
+
 # --- prompt -------------------------------------------------------------------
 # Native, no starship. See .config/prompt/prompt.sh; the PowerShell half is
 # prompt.ps1 beside it and the two must render identically.

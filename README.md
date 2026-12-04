@@ -8,13 +8,14 @@ deployed by `stow` on Linux and by junctions + environment variables on Windows.
 ├── .config/             XDG config, shared by both platforms
 │   ├── git/             config (tracked) + config.local (gitignored)
 │   ├── nvim/            Neovim 0.12, vim.pack + a small lazy-loading harness
+│   ├── nvim_oil/        oil-only Neovim profile, the `o [path]` file picker
 │   ├── tmux/            shared conf; plugin tail swapped per platform
 │   └── prompt/          native prompt, sourced by both shells
 ├── .bashrc              Linux shell
 ├── .bash_profile
 ├── powershell/          Windows shell; dot-sourced by a stub at $PROFILE
 │   ├── profile.ps1
-│   └── functions/       ll, envup, navigation (cb/cl/n/fvim/gvim), dev
+│   └── functions/       ll, envup, navigation (cb/cl/n/o/fvim/gvim), dev
 ├── komorebi/            Windows WM; reached by $KOMOREBI_CONFIG_HOME
 ├── install/
 │   └── packages.tsv     one manifest, columns for scoop / brew / distro

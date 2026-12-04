@@ -92,6 +92,12 @@ function ch {
 # n: open nvim on the current directory.
 function n { nvim . }
 
+# o [path]: oil file picker (.config/nvim_oil). Files open in their default app.
+function o {
+    $env:NVIM_APPNAME = 'nvim_oil'
+    try { nvim @args } finally { $env:NVIM_APPNAME = $null }
+}
+
 # fvim: fuzzy-pick a file by name and open it.
 function fvim {
     $selection = rg --files --hidden --glob '!.git/*' | fzf
