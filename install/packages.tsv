@@ -35,10 +35,12 @@ jq	main/jq	jq	jq
 curl	main/curl	curl	curl
 # bat replaces cat; aliased in .bashrc and the PS profile.
 #
-# eza and atuin were both tried and removed. eza's scoop build (GNU target)
-# hangs on any directory listing on Windows, and Ctrl+R history is handled by
-# plain fzf in both shells, which needs no daemon or database.
+# eza was tried and removed: its scoop build (GNU target) hangs on any
+# directory listing on Windows.
 bat	main/bat	bat	bat
+# atuin: shell history. Was removed once in favour of plain fzf Ctrl+R, now
+# back. Run install/atuin-setup.sh once after installing.
+atuin	main/atuin	atuin	-
 tree-sitter	main/tree-sitter	tree-sitter	tree-sitter-cli
 nodejs	main/nodejs	node	nodejs
 rustup	main/rustup	rustup-init	rustup
