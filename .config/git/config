@@ -11,9 +11,10 @@
 	defaultBranch = main
 
 [core]
-	# Line endings are governed per-repo by .gitattributes rather than by a
-	# global core.autocrlf, which behaves differently on each platform. See
-	# this repo's own .gitattributes for the pattern.
+	# Never convert to CRLF on checkout, on any platform; CRLF is still
+	# normalised to LF on commit. A repo's .gitattributes overrides this per
+	# file, see this repo's own for the pattern.
+	autocrlf = input
 	excludesfile = ~/.config/git/ignore
 
 [push]
@@ -25,6 +26,7 @@
 
 [fetch]
 	prune = true
+	pruneTags = true
 
 [diff]
 	algorithm = histogram

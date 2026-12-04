@@ -69,6 +69,13 @@ foreach ($f in [System.IO.Directory]::GetFiles("$PSScriptRoot\functions", '*.ps1
 # only changes on upgrade. --cmd c => `c` to jump, `ci` to pick interactively.
 Use-CachedInit -Name 'zoxide' -Command 'zoxide' -Arguments @('init', 'powershell', '--cmd', 'c')
 
+# --- history ------------------------------------------------------------------
+# atuin takes Ctrl+R (and Up) over from functions/fzf-history.ps1, which stays
+# as the fallback when atuin is not installed. The printed script bakes in the
+# bind_ctrl_r / bind_up_arrow settings, so after changing those delete
+# $XDG_CACHE_HOME\dotfiles-init\atuin.ps1 to regenerate it.
+Use-CachedInit -Name 'atuin' -Command 'atuin' -Arguments @('init', 'powershell')
+
 # --- psmux -------------------------------------------------------------------
 # psmux does not follow tmux's XDG search, so it needs this to find the shared
 # .config/tmux/tmux.conf. bootstrap.ps1 also sets it at User scope, but that

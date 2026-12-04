@@ -39,7 +39,7 @@ curl	main/curl	curl	curl
 # directory listing on Windows.
 bat	main/bat	bat	bat
 # atuin: shell history. Was removed once in favour of plain fzf Ctrl+R, now
-# back. Run install/atuin-setup.sh once after installing.
+# back. Both bootstraps run install/atuin-setup.sh after installing.
 atuin	main/atuin	atuin	-
 tree-sitter	main/tree-sitter	tree-sitter	tree-sitter-cli
 nodejs	main/nodejs	node	nodejs

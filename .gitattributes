@@ -1,4 +1,4 @@
-# core.autocrlf is true on the Windows box, which would check these out with
+# core.autocrlf was once true on the Windows box, which would check these out with
 # CRLF. A shell script with CRLF line endings fails on Linux with a confusing
 # "bad interpreter: /bin/bash^M", and tmux/starship/git configs with CRLF are
 # parsed inconsistently. Pin everything that Linux reads to LF.

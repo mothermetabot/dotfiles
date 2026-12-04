@@ -47,7 +47,8 @@ bind '"\C-n":menu-complete'
 bind '"\C-p":menu-complete-backward'
 
 # --- fuzzy history ------------------------------------------------------------
-# Ctrl+R through plain fzf. Mirrors powershell/functions/fzf-history.ps1;
+# Ctrl+R through plain fzf, the fallback when atuin (bottom of this file) is
+# missing. Mirrors powershell/functions/fzf-history.ps1;
 # no module, no daemon, no database.
 _fzf_history_widget() {
   local selected
@@ -252,6 +253,12 @@ n() { nvim .; }
 
 # --- navigation ---------------------------------------------------------------
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash --cmd c)"
+
+# --- history ------------------------------------------------------------------
+# atuin takes Ctrl+R (and Up) over from the fzf widget above, which stays as
+# the fallback when atuin is not installed. Kept after the prompt and zoxide:
+# the bash-preexec it bundles wants to be the last thing to touch PROMPT_COMMAND.
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init bash)"
 
 # --- machine-local overrides --------------------------------------------------
 # Gitignored. Project shortcuts, proxies, credentials, uv's PATH shim.

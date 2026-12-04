@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# One-time atuin setup. Run after the bootstrap has installed atuin:
-#   bash install/atuin-setup.sh      (Git Bash on Windows)
+# atuin setup, run by both bootstraps after the package install. Safe to re-run.
+# bootstrap.ps1 does not run this file through bash: it executes every line
+# that starts with `atuin ` itself, so keep each command on one line.
 set -euo pipefail
 
 atuin setup --only --daemon

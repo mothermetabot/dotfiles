@@ -188,6 +188,7 @@ else
     plan "would install via $PM: ${distro_pkgs[*]}"
     plan "would install via brew: ${brew_pkgs[*]}"
     [ ${#brew_local[@]} -gt 0 ] && plan "would install local formulae: ${brew_local[*]}"
+    plan 'would run install/atuin-setup.sh'
   else
     distro_install "${distro_pkgs[@]}"
     did "distro packages (${#distro_pkgs[@]})"
@@ -219,6 +220,15 @@ else
           fi
         done
       fi
+    fi
+
+    # Safe to re-run: the script only writes config values.
+    if ! command -v atuin >/dev/null 2>&1; then
+      warn 'atuin not found; skipping its setup'
+    elif bash "$REPO/install/atuin-setup.sh"; then
+      did 'atuin setup'
+    else
+      warn 'atuin setup failed'
     fi
   fi
 fi

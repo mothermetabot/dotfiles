@@ -230,10 +230,20 @@ $GitconfigStub = @"
 
 foreach ($home_ in @($env:HOME, $Target) | Where-Object { $_ } | Sort-Object -Unique) {
     $gc  = Join-Path $home_ '.gitconfig'
-    $cur = if (Test-Path -LiteralPath $gc) { Get-Content -LiteralPath $gc -Raw } else { $null }
+    # .NET read/write, UTF-8 without BOM: the file can hold a non-ASCII name.
+    $cur = if (Test-Path -LiteralPath $gc) { [IO.File]::ReadAllText($gc) } else { $null }
+    if ([string]::IsNullOrWhiteSpace($cur)) { $cur = $null }
 
-    if ($null -ne $cur -and $cur.Trim() -eq $GitconfigStub.Trim()) { Write-Skip $gc; continue }
+    # The stub only has to be at the TOP. Whatever follows it is what
+    # `git config --global` wrote; it is kept, and wins over the repo config
+    # because git lets the last value win. Compared without CRs: git appends
+    # LF lines to a file this script wrote with CRLF.
+    $stub = ($GitconfigStub -replace "`r", '').Trim()
+    if ($null -ne $cur -and ($cur -replace "`r", '').TrimStart().StartsWith($stub)) {
+        Write-Skip $gc; continue
+    }
 
+    $extra = ''
     # A real pre-existing config carries settings that are not in the repo yet
     # (credential helpers, machine paths). Never clobber it silently.
     if ($null -ne $cur -and $cur -notmatch 'Managed by dotfiles') {
@@ -244,12 +254,15 @@ foreach ($home_ in @($env:HOME, $Target) | Where-Object { $_ } | Sort-Object -Un
         }
         Move-Item -LiteralPath $gc -Destination $bak -Force
         Write-Do "backed up $gc -> $bak"
-    } elseif ($DryRun) {
-        Write-Plan "would write git include stub to $gc"
-        continue
+    } else {
+        # An outdated stub (the repo moved): swap it and keep what follows it.
+        if ($null -ne $cur) {
+            $extra = $cur -replace '(?s)^\s*# Managed by dotfiles.*?\[include\]\s*path = [^\r\n]*\s*', ''
+        }
+        if ($DryRun) { Write-Plan "would write git include stub to $gc"; continue }
     }
 
-    Set-Content -LiteralPath $gc -Value $GitconfigStub -Encoding ascii
+    [IO.File]::WriteAllText($gc, $GitconfigStub.Trim() + "`r`n" + $extra, (New-Object Text.UTF8Encoding $false))
     Write-Do "git include stub -> $gc"
 }
 
@@ -311,6 +324,21 @@ if ($SkipPackages) {
         # helper always returned 0, so all 22 error handlers were dead code.
         if ($LASTEXITCODE -ne 0) { Write-Warn "could not install $spec"; continue }
         Write-Do "installed $spec"
+    }
+
+    # atuin: run the `atuin ...` lines of the shared setup script directly,
+    # because `bash` on a Windows PATH can be WSL's. All of them are safe to
+    # re-run: they only write config values.
+    if ($DryRun) {
+        Write-Plan 'would run install/atuin-setup.sh'
+    } elseif (Get-Command atuin -ErrorAction SilentlyContinue) {
+        Get-Content "$Repo\install\atuin-setup.sh" | Where-Object { $_ -like 'atuin *' } | ForEach-Object {
+            Invoke-Expression $_
+            if ($LASTEXITCODE -ne 0) { Write-Warn "failed: $_" }
+        }
+        Write-Do 'atuin setup'
+    } else {
+        Write-Warn 'atuin not on PATH - skipping its setup'
     }
 }
 

@@ -150,7 +150,7 @@ for a process spawn on every Enter:
 
 ## Line endings
 
-`core.autocrlf` is true on Windows, which would check `bootstrap.sh` out with
+`core.autocrlf` used to be true on Windows, which would check `bootstrap.sh` out with
 CRLF and break its shebang on Linux (`bad interpreter: /bin/bash^M`).
 `.gitattributes` pins shell scripts and Unix-read configs to LF.
 
