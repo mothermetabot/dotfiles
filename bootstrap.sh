@@ -15,19 +15,20 @@
 #           Homebrew itself is installed if it is missing.
 #
 # Usage:
-#   ./bootstrap.sh              # full run
-#   ./bootstrap.sh --dry-run    # print what would happen
+#   ./bootstrap.sh              # dry run: print what would happen
+#   ./bootstrap.sh --commit     # apply the changes
 #   ./bootstrap.sh --no-packages
 
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DRY_RUN=0
+DRY_RUN=1
 SKIP_PACKAGES=0
 
 for arg in "$@"; do
   case "$arg" in
-    --dry-run)     DRY_RUN=1 ;;
+    --commit)      DRY_RUN=0 ;;
+    --dry-run)     ;;  # the default; accepted so old invocations keep working
     --no-packages) SKIP_PACKAGES=1 ;;
     -h|--help)     sed -n '2,20p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
@@ -365,5 +366,5 @@ done
 verb=$([ "$DRY_RUN" = 1 ] && echo planned || echo applied)
 printf '\n\033[33m%d %s, %d already correct, %d warning(s).\033[0m\n' \
   "$changed" "$verb" "$skipped" "$warned"
-[ "$DRY_RUN" = 1 ] && printf '\033[33mDry run - nothing changed.\033[0m\n'
+[ "$DRY_RUN" = 1 ] && printf '\033[33mDry run - nothing changed. Run with --commit to apply.\033[0m\n'
 printf '\033[33mOpen a new shell to pick up the changes.\033[0m\n\n'

@@ -24,22 +24,29 @@
     that is where 32 of your 36 dotdirs already live. $HOME (~\home) is your
     workspace root and is deliberately left alone.
 
+.PARAMETER Commit
+    Apply the changes. Without it the script is a dry run: it prints every
+    change and makes none.
+
 .PARAMETER DryRun
-    Print every change without making it. Run this first.
+    The default. Accepted so old invocations keep working.
 
 .PARAMETER SkipPackages
     Skip scoop installs; only deploy config.
 
 .EXAMPLE
-    .\bootstrap.ps1 -DryRun
     .\bootstrap.ps1
+    .\bootstrap.ps1 -Commit
 #>
 
 [CmdletBinding()]
 param(
+    [switch]$Commit,
     [switch]$DryRun,
     [switch]$SkipPackages
 )
+
+$DryRun = -not $Commit
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -547,7 +554,7 @@ if (Test-Path -LiteralPath $asc) {
 $verb = if ($DryRun) { 'planned' } else { 'applied' }
 Write-Host "`n$($script:Changed) $verb, $($script:Skipped) already correct, $($script:Warned) warning(s)." -ForegroundColor Yellow
 if ($DryRun) {
-    Write-Host "Dry run - nothing was changed. Re-run without -DryRun to apply.`n" -ForegroundColor Yellow
+    Write-Host "Dry run - nothing was changed. Run with -Commit to apply.`n" -ForegroundColor Yellow
 } else {
     Write-Host "Open a new terminal for environment changes to take effect.`n" -ForegroundColor Yellow
 }

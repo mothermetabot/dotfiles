@@ -24,16 +24,16 @@ deployed by `stow` on Linux and by junctions + environment variables on Windows.
 
 ## Install
 
-Both bootstraps take a dry-run flag. Use it first — they print every change
-they would make and touch nothing.
+Both bootstraps are a dry run by default: they print every change they would
+make and touch nothing. Pass the commit flag to apply.
 
 **Windows** (PowerShell, no admin required):
 
 ```powershell
 git clone <url> ~\home\.dotfiles
 cd ~\home\.dotfiles
-.\bootstrap.ps1 -DryRun
-.\bootstrap.ps1
+.\bootstrap.ps1            # dry run
+.\bootstrap.ps1 -Commit    # apply
 ```
 
 **Linux:**
@@ -41,8 +41,8 @@ cd ~\home\.dotfiles
 ```bash
 git clone <url> ~/.dotfiles
 cd ~/.dotfiles
-./bootstrap.sh --dry-run
-./bootstrap.sh
+./bootstrap.sh             # dry run
+./bootstrap.sh --commit    # apply
 ```
 
 Both are idempotent — re-run after pulling.
